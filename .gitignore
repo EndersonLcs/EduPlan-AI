@@ -1,0 +1,19 @@
+# Node
+node_modules
+npm-debug.log
+dist
+
+# Environment
+.env
+.env.local
+
+# IDEs
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+dev.db

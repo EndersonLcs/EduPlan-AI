@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build: 
+      context: ./backend  # O Docker agora olha dentro da pasta backend
+      dockerfile: Dockerfile
+    container_name: planos_aula_api
+    env_file: .env
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=postgresql://user:password@db:5432/planos_aula?schema=public
+      - "AI_API_KEY=${AI_API_KEY}"
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/usr/src/app  # Mapeia a pasta backend para dentro do container
+      - /usr/src/app/node_modules
+
+  db:
+    image: postgres:15-alpine
+    container_name: planos_aula_db
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=planos_aula
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
